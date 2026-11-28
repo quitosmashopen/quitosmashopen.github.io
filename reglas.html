@@ -60,29 +60,124 @@
       <div class="wrap">
         <article class="rules">
 
-          <!-- ============================================================
-               TODO: PEGA AQUÍ TU REGLAMENTO FINAL
-               1) Borra el bloque <div class="callout ..."> de abajo.
-               2) Usa este formato para cada parte:
+          <!-- Para cambiar una regla: busca el texto con Cmd + F, cámbialo y guarda.
+               Formato: <h2> título de sección · <p> párrafo · <ul><li> lista de reglas. -->
 
-                  <h2>Nombre de la sección</h2>
-                  <p>Un párrafo de texto.</p>
-                  <ul>
-                    <li>Una regla.</li>
-                    <li>Otra regla.</li>
-                  </ul>
+          <nav class="rules-toc" aria-label="Secciones del reglamento">
+            <b>Contenido</b>
+            <ol>
+              <li><a href="#formato">Formato</a></li>
+              <li><a href="#inscripcion">Inscripción, pago y check-in</a></li>
+              <li><a href="#configuracion">Configuración del juego</a></li>
+              <li><a href="#escenarios">Escenarios</a></li>
+              <li><a href="#set">Cómo se juega un set</a></li>
+              <li><a href="#online">Reglas online</a></li>
+              <li><a href="#resultados">Resultados y disputas</a></li>
+              <li><a href="#conducta">Conducta</a></li>
+              <li><a href="#premios">Premios</a></li>
+            </ol>
+          </nav>
 
-               Secciones sugeridas: Formato · Configuración del juego ·
-               Escenarios (starters y counterpicks) · Procedimiento del set ·
-               Reglas online (lag, desconexiones, conexión por cable) ·
-               Check-in y puntualidad · Conducta · Premios y pagos.
-               ============================================================ -->
+          <h2 id="formato">1. Formato</h2>
+          <ul>
+            <li>Torneos de <b>Super Smash Bros. Ultimate, Singles (1 vs 1)</b>, online.</li>
+            <li>Bracket de <b>doble eliminación</b>: necesitas perder dos sets para quedar fuera.</li>
+            <li>Todos los sets son <b>al mejor de 3 (Bo3)</b>. Desde <b>Top 8</b> son <b>al mejor de 5 (Bo5)</b>.</li>
+            <li>El bracket, los horarios y los cupos de cada torneo están en su página de <b>start.gg</b>. Si algo de esa página contradice este reglamento, manda lo de start.gg.</li>
+            <li>Los <b>TO</b> (organizadores) pueden ajustar el formato de un torneo si hace falta. Lo avisan antes de empezar.</li>
+          </ul>
 
-          <div class="callout callout-warn">
-            <p><b>Reglamento en preparación.</b> Muy pronto publicaremos aquí la versión oficial.</p>
-            <p>¿Dudas sobre un torneo? Escríbenos:
-              <a class="text-link" data-link="instagram" href="https://www.instagram.com/quito.smash.open.ec/" target="_blank" rel="noopener">Instagram</a>
-              <a class="text-link" data-link="discord" href="index.html#comunidad" target="_blank" rel="noopener" style="margin-left:14px">Discord</a></p>
+          <h2 id="inscripcion">2. Inscripción, pago y check-in</h2>
+          <ul>
+            <li>Te inscribes en <b>start.gg</b>. Tu tag de start.gg es el que usas en todo el torneo.</li>
+            <li><b>Torneos con inscripción:</b> paga por transferencia y sube tu comprobante en la página <a class="text-link" href="pagos.html">Pagos</a> antes de que cierren las inscripciones. Si tu pago no está validado, no entras al bracket.</li>
+            <li><b>Check-in:</b> confírmalo en start.gg y en el canal <b>#check-in</b> del Discord dentro del horario que anuncia cada torneo. Si no haces check-in, te sacamos del bracket.</li>
+            <li>Si no vas a poder jugar, avísanos lo antes posible en <b>#ayuda-to</b> para darle tu cupo a otra persona.</li>
+          </ul>
+
+          <h2 id="configuracion">3. Configuración del juego</h2>
+          <ul>
+            <li><b>3 stocks</b> · <b>7 minutos</b>.</li>
+            <li>Objetos: <b>desactivados</b>. Smash Final: <b>desactivado</b>. Espíritus: <b>desactivados</b>.</li>
+            <li>Elementos del escenario (hazards): <b>desactivados</b>. Transformación de escenarios: <b>desactivada</b>.</li>
+            <li>Velocidad de lanzamiento: <b>1.0x</b>. Ventaja por daño: <b>desactivada</b>.</li>
+            <li>Si el tiempo se acaba, gana quien tenga <b>más stocks</b>; si empatan en stocks, gana quien tenga <b>menos porcentaje</b>. Si también empatan en porcentaje, o el juego termina en muerte súbita, se juega un desempate a 1 stock y 3 minutos en el mismo escenario y con los mismos personajes.</li>
+            <li><b>Mii</b>: se permite cualquier combinación de movimientos, con el tamaño por defecto.</li>
+          </ul>
+
+          <h2 id="escenarios">4. Escenarios</h2>
+          <h3>Iniciales (juego 1)</h3>
+          <ul>
+            <li>Campo de batalla (Battlefield)</li>
+            <li>Campo de batalla pequeño (Small Battlefield)</li>
+            <li>Destino Final (Final Destination)</li>
+            <li>Estadio Pokémon 2 (Pokémon Stadium 2)</li>
+            <li>Smashville</li>
+          </ul>
+          <h3>Contraataque (desde el juego 2)</h3>
+          <ul>
+            <li>Ciudad Smash (Town and City)</li>
+            <li>Bastión Hueco (Hollow Bastion)</li>
+            <li>Liga Pokémon de Kalos (Kalos Pokémon League)</li>
+            <li>Historia de Yoshi (Yoshi's Story)</li>
+          </ul>
+          <p>Las versiones <b>Campo de batalla</b> y <b>Omega</b> de otros escenarios <b>no</b> están permitidas.</p>
+
+          <h2 id="set">5. Cómo se juega un set</h2>
+          <h3>Juego 1</h3>
+          <ol>
+            <li>Si alguno lo pide, eligen personaje <b>a ciegas</b>: cada uno se lo dice al TO o lo escriben al mismo tiempo en el chat.</li>
+            <li>Juegan <b>piedra, papel o tijera</b> (o lanzan una moneda). Quien gana decide quién empieza a eliminar escenarios.</li>
+            <li><b>Eliminación 1-2-1</b> de los 5 iniciales: el primero elimina 1, el segundo elimina 2 y el primero elige entre los 2 que quedan.</li>
+          </ol>
+          <h3>Juegos siguientes</h3>
+          <ol>
+            <li>Quien ganó el juego anterior <b>elimina 2 escenarios</b> (de iniciales y contraataque juntos).</li>
+            <li>Quien perdió <b>elige el escenario</b> entre los que quedan.</li>
+            <li>Quien ganó <b>elige personaje primero</b>; después elige quien perdió.</li>
+            <li><b>No puedes elegir un escenario donde ya ganaste</b> en ese set, salvo que tu rival acepte.</li>
+          </ol>
+          <p>Si los dos jugadores están de acuerdo, pueden jugar en cualquier escenario legal sin hacer la eliminación.</p>
+
+          <h2 id="online">6. Reglas online</h2>
+          <ul>
+            <li>Quien está <b>arriba en el bracket</b> crea el <b>Arena</b> con la configuración de este reglamento y comparte el ID y la contraseña por el chat de start.gg o por Discord. Si no puede, la crea el otro jugador.</li>
+            <li>Recomendamos <b>conexión por cable</b> (adaptador LAN). Se puede jugar por Wi-Fi, pero si tu conexión hace el juego injugable, el TO puede pedirte que lo arregles o darte el set por perdido.</li>
+            <li><b>Lag:</b> si hay mucho lag, avisen <b>antes de que termine el primer stock</b>, salgan y vuelvan a crear el Arena. Si el lag sigue, llamen al TO en <b>#disputas</b>. Una vez que el juego terminó, el resultado se mantiene.</li>
+            <li><b>Desconexiones:</b> si un juego se corta, se repite con los mismos personajes y el mismo escenario. Si un mismo jugador se desconecta <b>dos veces en el mismo set</b>, el TO puede darle ese juego por perdido.</li>
+            <li>Está prohibido usar mods, trucos, programas que alteren el juego o un juego modificado.</li>
+            <li>Cada jugador juega con su propia cuenta y en persona. Nadie puede jugar por otro.</li>
+          </ul>
+
+          <h2 id="resultados">7. Resultados, puntualidad y disputas</h2>
+          <ul>
+            <li>Cuando te llamen a jugar tienes <b>10 minutos</b> para estar en el Arena. Pasado ese tiempo, tu rival puede pedir al TO el <b>DQ</b> (descalificación) de ese set.</li>
+            <li>El <b>ganador reporta</b> el resultado en start.gg (o en <b>#reportar-resultados</b>). Toma captura de la pantalla de resultados de cada juego por si hay dudas.</li>
+            <li>Si no se ponen de acuerdo en algo, <b>paren y llamen al TO en #disputas</b> antes de seguir jugando. Si siguen jugando, aceptan lo que pasó.</li>
+            <li>La <b>decisión del TO es final</b>.</li>
+          </ul>
+
+          <h2 id="conducta">8. Conducta</h2>
+          <ul>
+            <li>Respeto siempre: a tu rival, a la audiencia y al staff. Nada de insultos, acoso ni discriminación de ningún tipo.</li>
+            <li>Nada de hacer tiempo a propósito (<i>stalling</i>) ni de aprovechar errores del juego para no dejar jugar a tu rival.</li>
+            <li>Puedes recibir consejos (coaching) <b>entre juegos</b>, no durante un juego.</li>
+            <li>Si se rompe alguna de estas reglas, el TO puede dar una advertencia, quitar un juego, descalificar del torneo o vetar de futuros torneos de Quito Smash Open.</li>
+          </ul>
+
+          <h2 id="premios">9. Premios</h2>
+          <ul>
+            <li>Los premios de cada torneo se anuncian en su página de start.gg y en nuestro Instagram.</li>
+            <li>Se entregan después de verificar los resultados del torneo, a nombre del jugador que aparece en el podio.</li>
+            <li>Si un ganador rompió las reglas, el TO puede retener o reasignar su premio.</li>
+          </ul>
+
+          <div class="callout" style="margin-top:40px">
+            <p><b>¿Dudas sobre las reglas?</b> Escríbenos en <b>#ayuda-to</b> del Discord o por Instagram.</p>
+            <p>
+              <a class="text-link" data-link="discord" href="index.html#comunidad" target="_blank" rel="noopener">Discord</a>
+              <a class="text-link" data-link="instagram" href="https://www.instagram.com/quito.smash.open.ec/" target="_blank" rel="noopener" style="margin-left:14px">Instagram</a>
+            </p>
           </div>
 
         </article>

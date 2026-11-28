@@ -393,6 +393,13 @@ em.hl { font-style: normal; color: var(--solar); }
 .rules p, .rules li { color: #d3dce6; }
 .rules ul, .rules ol { padding-left: 22px; }
 .rules li + li { margin-top: 6px; }
+.rules h2 { scroll-margin-top: 90px; }
+.rules-toc { padding: 18px 20px; background: var(--ink-2); border: 1px solid var(--ink-3); }
+.rules-toc b { display: block; margin-bottom: 8px; color: var(--solar); text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+.rules-toc ol { margin: 0; columns: 2 220px; column-gap: 24px; }
+.rules-toc li + li { margin-top: 4px; }
+.rules-toc a { color: var(--paper); text-decoration: none; }
+.rules-toc a:hover { color: var(--solar); }
 
 /* ---------- Pie ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 48px 0 32px; background: #050c18; }

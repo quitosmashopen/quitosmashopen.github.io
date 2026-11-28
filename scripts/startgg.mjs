@@ -36,8 +36,15 @@ const FORMAS = [
     leer: (d) => d?.tournaments,
   },
   {
-    nombre: "torneos de tu perfil (dueño)",
-    query: `query C($page: Int!) { currentUser { id tournaments(query: { page: $page, perPage: 20 }) {
+    nombre: "torneos que organizas (perfil, vista admin)",
+    query: `query B($page: Int!) { currentUser { tournaments(query: { page: $page, perPage: 20, filter: { tournamentView: "admin" } }) {
+      pageInfo { totalPages } nodes { ${CAMPOS} } } } }`,
+    leer: (d) => d?.currentUser?.tournaments,
+    soloDueno: true,
+  },
+  {
+    nombre: "torneos de tu perfil",
+    query: `query C($page: Int!) { currentUser { tournaments(query: { page: $page, perPage: 20 }) {
       pageInfo { totalPages } nodes { ${CAMPOS} } } } }`,
     leer: (d) => d?.currentUser?.tournaments,
     soloDueno: true,
@@ -157,9 +164,10 @@ async function publicadoActual() {
   } catch { return null; }
 }
 
-/** Prueba cada forma de pedir los torneos hasta que una funcione. */
+/** Prueba cada forma de pedir los torneos hasta que una traiga resultados. */
 async function traerTorneos(token) {
   const fallas = [];
+  let yo = null;
   for (const forma of FORMAS) {
     try {
       const nodos = [];
@@ -170,16 +178,26 @@ async function traerTorneos(token) {
       }
       let lista = nodos;
       if (forma.soloDueno) {
-        const yo = (await consultar(Q_YO, {}, token))?.currentUser?.id;
+        // Solo torneos donde la cuenta de la clave es dueña (así nunca salen torneos ajenos donde solo jugaste).
+        yo ??= (await consultar(Q_YO, {}, token))?.currentUser?.id;
         lista = nodos.filter((t) => yo && String(t.owner?.id) === String(yo));
       }
-      console.log(`Forma usada: ${forma.nombre} (${lista.length} torneo(s) encontrados)`);
-      if (fallas.length) console.log(`  (antes fallaron: ${fallas.join(" | ")})`);
-      return lista;
+      const detalle = forma.soloDueno ? `${nodos.length} en total, ${lista.length} tuyos` : `${lista.length}`;
+      if (lista.length) {
+        console.log(`Forma usada: ${forma.nombre} (${detalle})`);
+        if (fallas.length) console.log(`  (antes: ${fallas.join(" | ")})`);
+        return lista;
+      }
+      console.log(`  · ${forma.nombre}: 0 torneos (${detalle})`);
+      fallas.push(`${forma.nombre}: 0 torneos`);
     } catch (e) {
       console.log(`  ✗ ${forma.nombre}: ${e.message}`);
       fallas.push(`${forma.nombre}: ${e.message}`);
     }
+  }
+  if (fallas.every((f) => f.endsWith(": 0 torneos"))) {
+    console.log("::warning::start.gg no devolvió torneos tuyos. ¿La clave es de la cuenta que organiza los torneos de QSO?");
+    return [];
   }
   throw new Error(`Ninguna forma funcionó → ${fallas.join(" | ")}`);
 }

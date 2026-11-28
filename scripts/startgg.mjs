@@ -13,33 +13,46 @@ import path from "node:path";
 
 const ENDPOINT = process.env.STARTGG_ENDPOINT || "https://api.start.gg/gql/alpha";
 const ULTIMATE = 1386;            // id de Super Smash Bros. Ultimate en start.gg
-const MAX_PAGINAS = 4;            // 4 x 25 = hasta 100 torneos
+const MAX_PAGINAS = 5;            // 5 x 20 = hasta 100 torneos
 const MAX_CON_JUGADORES = 4;      // a cuántos torneos próximos se les traen jugadores
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SALIDA = path.join(RAIZ, "datos", "startgg.json");
 
-const Q_TORNEOS = `query TorneosQSO($page: Int!) {
-  tournaments(query: {
-    page: $page
-    perPage: 25
-    sortBy: "startAt desc"
-    filter: { isCurrentUserAdmin: true, published: true, videogameIds: [${ULTIMATE}] }
-  }) {
-    pageInfo { totalPages }
-    nodes {
-      id name slug startAt endAt isOnline isRegistrationOpen registrationClosesAt numAttendees
-      url(relative: false)
-      images { url type }
-      events(filter: { videogameId: [${ULTIMATE}] }) {
-        id name numEntrants state startAt
-        standings(query: { page: 1, perPage: 3 }) {
-          nodes { placement entrant { name participants { gamerTag } } }
-        }
-      }
+// Datos de cada torneo (livianos: el podio se pide aparte, evento por evento).
+const CAMPOS = `
+  id name slug startAt endAt isOnline isRegistrationOpen registrationClosesAt numAttendees
+  owner { id }
+  images { url type }
+  events { id name numEntrants state videogame { id } }`;
+
+// start.gg a veces falla con ciertos filtros ("An unknown error has occurred"),
+// así que se prueban varias formas de pedir "mis torneos", de la más precisa a la más simple.
+const FORMAS = [
+  {
+    nombre: "torneos donde eres admin",
+    query: `query A($page: Int!) { tournaments(query: { page: $page, perPage: 20, filter: { isCurrentUserAdmin: true } }) {
+      pageInfo { totalPages } nodes { ${CAMPOS} } } }`,
+    leer: (d) => d?.tournaments,
+  },
+  {
+    nombre: "torneos de tu perfil (dueño)",
+    query: `query C($page: Int!) { currentUser { id tournaments(query: { page: $page, perPage: 20 }) {
+      pageInfo { totalPages } nodes { ${CAMPOS} } } } }`,
+    leer: (d) => d?.currentUser?.tournaments,
+    soloDueno: true,
+  },
+];
+
+const Q_PODIO = `query Podio($id: ID!) {
+  event(id: $id) {
+    standings(query: { page: 1, perPage: 3 }) {
+      nodes { placement entrant { name participants { gamerTag } } }
     }
   }
 }`;
+
+const Q_YO = `query Yo { currentUser { id } }`;
 
 const Q_JUGADORES = `query JugadoresQSO($slug: String!) {
   tournament(slug: $slug) {
@@ -61,7 +74,8 @@ async function consultar(query, variables, token) {
     if ((res.status === 429 || res.status >= 500) && intento < 3) { await espera(5000 * intento); continue; }
     const json = await res.json().catch(() => ({}));
     if (!res.ok || json.errors) {
-      const msg = json.errors?.map((e) => e.message).join("; ") || json.message || `HTTP ${res.status}`;
+      const msg = json.errors?.map((e) => e.message + (e.path ? ` [${e.path.join(".")}]` : "")).join("; ")
+        || json.message || `HTTP ${res.status}`;
       throw new Error(`start.gg respondió con error: ${msg}`);
     }
     return json.data;
@@ -80,18 +94,24 @@ function imagen(imgs, tipo) {
   return (lista.find((i) => i?.type === tipo) || (tipo === "profile" ? lista[0] : null))?.url || null;
 }
 
+// Eventos de Smash Ultimate. Si start.gg no dice el juego, se aceptan todos.
+const eventosUltimate = (t) =>
+  (t.events || []).filter((e) => e && (!e.videogame?.id || String(e.videogame.id) === String(ULTIMATE)));
+
+/** ¿El torneo es de Ultimate? (o todavía no tiene eventos creados) */
+export const esDeUltimate = (t) => !(t.events || []).length || eventosUltimate(t).length > 0;
+
 /** Convierte la respuesta de start.gg al formato que usa la web. */
 export function normalizar(nodos, ocultar = []) {
   const ocultos = new Set(ocultar.map(slugCorto));
   return nodos
-    .filter((t) => t?.slug && t.startAt && !ocultos.has(slugCorto(t.slug)))
+    .filter((t) => t?.slug && t.startAt && esDeUltimate(t) && !ocultos.has(slugCorto(t.slug)))
     .map((t) => {
-      const ev = (t.events || [])
-        .slice()
+      const ev = eventosUltimate(t)
         .sort((a, b) => (b?.numEntrants || 0) - (a?.numEntrants || 0))[0] || null;
       const terminado = ev?.state === "COMPLETED";
       const podio = terminado
-        ? (ev.standings?.nodes || [])
+        ? (ev.standings?.nodes || ev._podio || [])
             .filter((s) => s?.placement >= 1 && s.placement <= 3)
             .sort((a, b) => a.placement - b.placement)
             .map((s) => ({
@@ -102,7 +122,7 @@ export function normalizar(nodos, ocultar = []) {
       return {
         slug: slugCorto(t.slug),
         nombre: t.name,
-        startgg: t.url || `https://www.start.gg/${t.slug}`,
+        startgg: `https://www.start.gg/${String(t.slug).replace(/^\/+/, "")}`,
         inicio: iso(t.startAt),
         fin: iso(t.endAt),
         online: Boolean(t.isOnline),
@@ -137,6 +157,33 @@ async function publicadoActual() {
   } catch { return null; }
 }
 
+/** Prueba cada forma de pedir los torneos hasta que una funcione. */
+async function traerTorneos(token) {
+  const fallas = [];
+  for (const forma of FORMAS) {
+    try {
+      const nodos = [];
+      for (let page = 1; page <= MAX_PAGINAS; page++) {
+        const conexion = forma.leer(await consultar(forma.query, { page }, token));
+        nodos.push(...(conexion?.nodes || []));
+        if (page >= (conexion?.pageInfo?.totalPages || 1)) break;
+      }
+      let lista = nodos;
+      if (forma.soloDueno) {
+        const yo = (await consultar(Q_YO, {}, token))?.currentUser?.id;
+        lista = nodos.filter((t) => yo && String(t.owner?.id) === String(yo));
+      }
+      console.log(`Forma usada: ${forma.nombre} (${lista.length} torneo(s) encontrados)`);
+      if (fallas.length) console.log(`  (antes fallaron: ${fallas.join(" | ")})`);
+      return lista;
+    } catch (e) {
+      console.log(`  ✗ ${forma.nombre}: ${e.message}`);
+      fallas.push(`${forma.nombre}: ${e.message}`);
+    }
+  }
+  throw new Error(`Ninguna forma funcionó → ${fallas.join(" | ")}`);
+}
+
 async function main() {
   const token = process.env.STARTGG_TOKEN;
   const anterior = await publicadoActual();
@@ -153,12 +200,16 @@ async function main() {
   catch { /* sin lista de ocultos */ }
 
   try {
-    const nodos = [];
-    for (let page = 1; page <= MAX_PAGINAS; page++) {
-      const data = await consultar(Q_TORNEOS, { page }, token);
-      nodos.push(...(data?.tournaments?.nodes || []));
-      if (page >= (data?.tournaments?.pageInfo?.totalPages || 1)) break;
+    const nodos = await traerTorneos(token);
+
+    // Podio: se pide aparte para cada evento terminado (si uno falla, los demás siguen).
+    for (const t of nodos) {
+      const ev = eventosUltimate(t).sort((a, b) => (b?.numEntrants || 0) - (a?.numEntrants || 0))[0];
+      if (ev?.state !== "COMPLETED") continue;
+      try { ev._podio = (await consultar(Q_PODIO, { id: ev.id }, token))?.event?.standings?.nodes || []; }
+      catch (e) { console.log(`::warning::No se pudo traer el podio de ${t.slug}: ${e.message}`); }
     }
+
     const torneos = normalizar(nodos, ocultar);
 
     const ahora = Date.now();

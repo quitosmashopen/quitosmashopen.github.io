@@ -1,0 +1,90 @@
+{
+  "_instrucciones": [
+    "Los torneos que creas en start.gg aparecen SOLOS en la web (fecha, inscritos, jugadores y podio). No hace falta escribirlos aquí.",
+    "Usa este archivo solo para agregar lo que start.gg no sabe: tipo (gratis, pago o especial), valor de inscripción, cupos, premio y personajes del podio.",
+    "Para eso copia _plantilla_extra, pégala dentro de 'torneos' y pon el mismo link de start.gg. La web los une por ese link.",
+    "Si un torneo NO está en start.gg, usa _plantilla_completa (con fecha AAAA-MM-DD HH:MM en hora de Quito).",
+    "Lo que escribas aquí gana sobre start.gg en: nombre, tipo, inscripción, cupos, premio, formato y personajes del podio.",
+    "Cuidado con las comas: cada bloque { } va separado por una coma, menos el último."
+  ],
+  "_plantilla_extra": {
+    "startgg": "https://www.start.gg/tournament/NOMBRE-DEL-TORNEO",
+    "tipo": "pago",
+    "inscripcion": "US$2",
+    "cupos": 32,
+    "premio": ""
+  },
+  "_plantilla_completa": {
+    "nombre": "QSO Semanal #1",
+    "fecha": "2026-12-06 15:00",
+    "tipo": "gratis",
+    "inscripcion": "Gratis",
+    "cupos": 32,
+    "modalidad": "Online",
+    "formato": "Doble eliminación",
+    "premio": "",
+    "startgg": "https://www.start.gg/tournament/NOMBRE-DEL-TORNEO",
+    "destacado": false,
+    "podio": []
+  },
+  "torneos": [
+    {
+      "nombre": "Quito Smash Open — Torneo Piloto",
+      "fecha": "2026-08-30 15:00",
+      "tipo": "gratis",
+      "inscripcion": "Gratis",
+      "cupos": 16,
+      "modalidad": "Online",
+      "formato": "Doble eliminación",
+      "premio": "",
+      "startgg": "https://www.start.gg/tournament/quito-smash-open-torneo-piloto",
+      "destacado": false,
+      "podio": [
+        {
+          "puesto": 1,
+          "tag": "Clancy",
+          "personaje": "Byleth"
+        },
+        {
+          "puesto": 2,
+          "tag": "PercivalKnight",
+          "personaje": "Samus"
+        },
+        {
+          "puesto": 3,
+          "tag": "Definitix",
+          "personaje": "Rey Dedede"
+        }
+      ]
+    },
+    {
+      "nombre": "Quito Smash Open — Smash a Dólar",
+      "fecha": "2026-09-20 17:00",
+      "tipo": "pago",
+      "inscripcion": "US$1",
+      "cupos": 32,
+      "modalidad": "Online",
+      "formato": "Doble eliminación · Bo3 hasta Top 8 · Bo5 desde Top 8",
+      "premio": "80% de lo recaudado para el podio",
+      "startgg": "https://www.start.gg/tournament/quito-smash-open-smash-a-d-lar",
+      "destacado": false,
+      "podio": [
+        {
+          "puesto": 1,
+          "tag": "ElRincón",
+          "personaje": ""
+        },
+        {
+          "puesto": 2,
+          "tag": "NebulaCrew",
+          "personaje": ""
+        },
+        {
+          "puesto": 3,
+          "tag": "AfterDark",
+          "personaje": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "_instrucciones": [
+    "Todo lo que empieza con TODO aparece en la web como 'Pendiente'. Reemplázalo por el dato real.",
+    "Si dejas 'discord' vacío (\"\"), los botones de Discord se ocultan.",
+    "formulario_comprobantes: pega aquí el link de tu formulario de Tally o Google Forms.",
+    "startgg_ocultar: links o nombres cortos de torneos de start.gg que NO quieres mostrar (por ejemplo, torneos de prueba)."
+  ],
+  "discord": "",
+  "instagram": "https://www.instagram.com/quito.smash.open.ec/",
+  "instagram_usuario": "@quito.smash.open.ec",
+  "formulario_comprobantes": "",
+  "pagos": {
+    "banco": "TODO: nombre del banco",
+    "tipo_cuenta": "TODO: ahorros o corriente",
+    "numero_cuenta": "TODO: número de cuenta",
+    "titular": "TODO: nombre del titular",
+    "cedula_ruc": "TODO: cédula o RUC del titular",
+    "correo": "TODO: correo para la transferencia",
+    "qr_imagen": ""
+  },
+  "hito": {
+    "activo": true,
+    "meta_seguidores": 1000,
+    "seguidores_actuales": null,
+    "premio": "Nintendo Switch 2",
+    "cupos": 64
+  },
+  "startgg_ocultar": []
+}
